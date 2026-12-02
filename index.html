@@ -257,6 +257,7 @@ details.more[open] summary{margin-bottom:10px}
 .nextstep{background:linear-gradient(135deg,var(--brand-deep),var(--brand));color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;border-bottom:4px solid var(--gold)}
 .ns-row.urgent{background:rgba(214,48,49,.32);border-color:#ff8f8f}.ns-row.urgent .ns-n{background:#ff6b6b;color:#fff}.ns-warn{background:#ff6b6b;color:#fff;border-radius:999px;padding:1px 9px;font-weight:700}
 .chip.rv{border-color:var(--brand);background:#e8f0f8;color:var(--brand-deep)}
+.ex-sub{font-size:14px;color:var(--muted,#475569)}.ex-note{font-size:14px;font-weight:600;color:var(--gold-ink);background:var(--gold-soft);border-radius:8px;padding:6px 10px}.ex-extra{font-size:15px;line-height:1.7;color:var(--brand-deep);background:var(--brand-soft);border-right:4px solid var(--brand);border-radius:8px;padding:8px 12px}.ex-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.ex-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 12px;border:1px solid var(--line);border-right:4px solid var(--brand);border-radius:10px;font-size:15px}.ex-d{font-weight:700;color:var(--brand-deep);min-width:9.5em}.ex-s{flex:1;min-width:12em}.ex-tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--gold-soft);color:var(--gold-ink)}.ex-r.done{opacity:.6;border-right-color:var(--line)}.ex-r.done .ex-tag{background:transparent;color:inherit}.ex-r.next,.ex-r.now{border-right-color:var(--gold);background:var(--gold-soft)}.ex-r.now .ex-tag{background:#003262;color:#fff}
 .rv-head{background:linear-gradient(135deg,var(--brand-deep),var(--brand));color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;border-bottom:4px solid var(--gold)}.rv-head small{color:var(--gold);font-weight:700}.rv-head b{font-size:17px;line-height:1.5}.rv-head .sub{color:#dbe7f3;font-size:13px}
 .rv-tot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rv-tot b{font-size:15px}
 .rv-bar{flex:1;min-width:80px;height:8px;border-radius:99px;background:rgba(0,50,98,.12);overflow:hidden;display:block}.rv-bar i{display:block;height:100%;background:var(--gold);border-radius:99px}.rv-head .rv-bar{background:rgba(255,255,255,.2)}.rv-bar.big{height:10px}
@@ -397,6 +398,9 @@ const CONFIG = {
 };
 const KEY = { ses:"wahy_y3b2_session", mail:"wahy_y3b2_email", data:"wahy_y3b2_data", track:"wahy-y3b2-track" };
 /* ===================================================== */
+/* ===== جدول الاختبارات النهائية للترم الثاني (من جدول الإدارة، 2 ديسمبر 2026) =====
+   كل اختبار يوم سبت، متاح من 10 ص إلى 10 م بتوقيت القاهرة. أول وآخر تاريخ هنا يحدّدان شريط النهائيات وعدّاده. */
+const EXAMS = { time: "من 10 ص إلى 10 م", note: "", list: [{"d": "2026-12-19", "s": "منطق 3 (مقرر القسطاس المستقيم)"}, {"d": "2026-12-26", "s": "بلاغة 1 و2"}, {"d": "2027-01-02", "s": "علوم السنة 3 (مقرر الأربعين النووية)"}, {"d": "2027-01-09", "s": "صرف 2"}, {"d": "2027-01-16", "s": "أصول الفقه 2 و3"}] };
 
 const ICON = {
   play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',
@@ -804,6 +808,28 @@ function tgLink(b){
 }
 
 
+/* ---------- جدول الاختبارات النهائية ---------- */
+const AR_MON = ["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const AR_DOW = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function exDay(ymd){ const dt = new Date(Date.UTC(+ymd.slice(0,4), +ymd.slice(5,7) - 1, +ymd.slice(8,10))); return AR_DOW[dt.getUTCDay()] + " " + dt.getUTCDate() + " " + AR_MON[dt.getUTCMonth()]; }
+function examsOverride(term){
+  const L = EXAMS.list; if(!term || !L.length) return;
+  term.finalsFrom = L[0].d;
+  term.finals = "من " + exDay(L[0].d) + " إلى " + exDay(L[L.length - 1].d);
+}
+/* يظهر في «هذا الأسبوع» قبل أول اختبار بـ REVIEW_DAYS يومًا، ويختفي بعد آخر اختبار */
+function examsCard(inWeek){
+  const L = EXAMS.list; if(!L.length) return "";
+  const today = cairoNow().ymd, d = daysToFinals(TERM_ORDER[0]);
+  if(inWeek && (d === null || d > REVIEW_DAYS || today > L[L.length - 1].d)) return "";
+  const next = L.findIndex(x => x.d >= today);
+  const rows = L.map((x, i) => {
+    const st = x.d < today ? "done" : x.d === today ? "now" : i === next ? "next" : "";
+    const tag = st === "done" ? "✓ انتهى" : st === "now" ? "اليوم" : st === "next" ? "القادم" : "";
+    return `<li class="ex-r ${st}"><span class="ex-d">${esc(exDay(x.d))}</span><span class="ex-s">${esc(x.s)}</span>${tag ? `<span class="ex-tag">${tag}</span>` : ""}</li>`;
+  }).join("");
+  return `<section class="card week ex"><h3>🗓 جدول الاختبارات النهائية</h3>${EXAMS.extra ? `<span class="ex-extra">${EXAMS.extra}</span>` : ""}<span class="ex-sub">كل اختبار متاح يوم السبت ${esc(EXAMS.time)} بتوقيت القاهرة.</span>${EXAMS.note ? `<span class="ex-note">${esc(EXAMS.note)}</span>` : ""}<ol class="ex-list">${rows}</ol></section>`;
+}
 /* ---------- تبويب «مراجعة النهائي»: كل محاضرات الترم بتسجيلاتها وملفاتها، وعلامة «راجعتها» ---------- */
 const revId = (ctx, l) => lecId(ctx, l) + "|r";
 function reviewView(){
@@ -827,7 +853,7 @@ function reviewView(){
   const pct = all ? Math.round(done / all * 100) : 0;
   return `<div class="stack"><section class="rv-head"><small>📚 مراجعة النهائي</small><b>${term.finals ? `الاختبارات النهائية: ${esc(term.finals)}` : "مراجعة مقررات الترم"}${d === null ? "" : ` · ${finalsLeft(d)}`}</b>
     <span class="sub">افتح كل مقرر، راجع محاضراته بالتسجيل والملف، وعلّم «✓ راجعتها» بعد كل محاضرة.</span>
-    <div class="rv-tot"><span>راجعت ${done} من ${all} محاضرة</span><span class="rv-bar big"><i style="width:${pct}%"></i></span><b>${pct}%</b></div></section>${tracks}</div>`;
+    <div class="rv-tot"><span>راجعت ${done} من ${all} محاضرة</span><span class="rv-bar big"><i style="width:${pct}%"></i></span><b>${pct}%</b></div></section>${examsCard(false)}${tracks}</div>`;
 }
 /* ---------- تبويب «هذا الأسبوع»: كل المساقات في صفحة واحدة ---------- */
 function weekView(){
@@ -836,6 +862,7 @@ function weekView(){
   const over = termOver(term);
   out.push(nextStep(term, now, over));
   if(!over) out.push(`<div class="next" data-next="all"></div>`);
+  out.push(examsCard(true));
   const last = lastWatched();
   const lastAt = last && last.url ? POS[ytId(last.url)] : 0;
   if(lastAt) { const k = "v" + (++VSEQ); VIDS[k] = { url: last.url, title: last.title, seen: last.id };
@@ -932,8 +959,8 @@ function daysToFinals(term){
   return Math.round((ymd(term.finalsFrom) - ymd(now.ymd)) / 864e5);
 }
 const finalsLeft = d => d > 0 ? `باقي ${d === 1 ? "يوم" : d === 2 ? "يومين" : d + (d <= 10 ? " أيام" : " يومًا")}` : d === 0 ? "تبدأ اليوم" : "بدأت";
-/* تبويب «مراجعة النهائي» يظهر قبل النهائيات بـ 19 يومًا (أول ديسمبر لنهائيات 20 ديسمبر) */
-const REVIEW_DAYS = 19;
+/* تبويب «مراجعة النهائي» يظهر قبل أول اختبار بـ 25 يومًا */
+const REVIEW_DAYS = 25;
 function reviewOpen(){ const d = daysToFinals(TERM_ORDER[0]); return d !== null && d <= REVIEW_DAYS; }
 /* شريط الاختبارات النهائية أعلى الصفحة (ظاهر في كل التبويبات) */
 function finalsBar(){
@@ -1061,6 +1088,7 @@ function setData(d){
   mergeSeen(d.seen);
   TERM_ORDER = [...DATA.terms].sort((a, b) => (a.id === DATA.current ? -1 : b.id === DATA.current ? 1 : b.id.localeCompare(a.id)));
   if(!TERM_ORDER.length || !TERM_ORDER[0].tracks.length) return false;
+  examsOverride(TERM_ORDER[0]);
   return true;
 }
 function showApp(d, email){
