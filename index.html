@@ -73,6 +73,7 @@ details.old[open] > .stack{margin-top:14px}
 .sc-courses{list-style:none;margin:0;padding:10px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .sc-courses li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:14px}
 .sc-courses span{color:var(--muted);font-size:13px}
+.meetbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:linear-gradient(135deg,var(--brand-deep),var(--brand));color:#fff;border-radius:12px;padding:12px 16px;border-bottom:4px solid var(--gold);margin-top:10px}.meetbar[hidden]{display:none}.mb-i{font-size:30px}.mb-t{flex:1;min-width:200px;display:flex;flex-direction:column;line-height:1.6}.mb-t small{color:var(--gold);font-weight:700;font-size:14px}.mb-t b{font-size:19px}.mb-t span{font-size:14px;color:#dbe7f3}.mb-c{background:var(--gold);color:#003262;font-weight:800;border-radius:999px;padding:4px 14px;white-space:nowrap}
 .finalsbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--gold-soft);color:var(--gold-ink);border:1px solid var(--gold);border-right:5px solid var(--gold);border-radius:10px;padding:10px 14px;font-size:15px;font-weight:600;line-height:1.6}.finalsbar[hidden]{display:none}.finalsbar b{font-weight:700}.fb-i{font-size:20px}.fb-t{flex:1;min-width:200px}.fb-c{background:#003262;color:#fff;border-radius:999px;padding:3px 12px;font-size:14px;white-space:nowrap}
 .finals{margin:0;background:var(--gold-soft);color:var(--gold-ink);font-weight:600;border-radius:8px;padding:8px 12px;font-size:14px;border-right:4px solid var(--gold)}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px}
@@ -257,7 +258,7 @@ details.more[open] summary{margin-bottom:10px}
 .nextstep{background:linear-gradient(135deg,var(--brand-deep),var(--brand));color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:10px;border-bottom:4px solid var(--gold)}
 .ns-row.urgent{background:rgba(214,48,49,.32);border-color:#ff8f8f}.ns-row.urgent .ns-n{background:#ff6b6b;color:#fff}.ns-warn{background:#ff6b6b;color:#fff;border-radius:999px;padding:1px 9px;font-weight:700}
 .chip.rv{border-color:var(--brand);background:#e8f0f8;color:var(--brand-deep)}
-.ex-sub{font-size:14px;color:var(--muted,#475569)}.ex-note{font-size:14px;font-weight:600;color:var(--gold-ink);background:var(--gold-soft);border-radius:8px;padding:6px 10px}.ex-extra{font-size:15px;line-height:1.7;color:var(--brand-deep);background:var(--brand-soft);border-right:4px solid var(--brand);border-radius:8px;padding:8px 12px}.ex-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.ex-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 12px;border:1px solid var(--line);border-right:4px solid var(--brand);border-radius:10px;font-size:15px}.ex-d{font-weight:700;color:var(--brand-deep);min-width:9.5em}.ex-s{flex:1;min-width:12em}.ex-tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--gold-soft);color:var(--gold-ink)}.ex-r.done{opacity:.6;border-right-color:var(--line)}.ex-r.done .ex-tag{background:transparent;color:inherit}.ex-r.next,.ex-r.now{border-right-color:var(--gold);background:var(--gold-soft)}.ex-r.now .ex-tag{background:#003262;color:#fff}
+.ex-sub{font-size:14px;color:var(--muted,#475569)}.ex-note{font-size:14px;font-weight:600;color:var(--gold-ink);background:var(--gold-soft);border-radius:8px;padding:6px 10px}.ex-extra{font-size:15px;line-height:1.7;color:var(--brand-deep);background:var(--brand-soft);border-right:4px solid var(--brand);border-radius:8px;padding:8px 12px}.ex-time{display:flex;align-items:center;gap:12px;background:var(--brand-deep);color:#fff;border-radius:12px;padding:12px 16px;font-size:16px;line-height:1.7;border-bottom:4px solid var(--gold)}.ex-time b{color:var(--gold)}.ex-ti{font-size:30px}.ex-big{font-size:22px;font-weight:800}.ex-help{margin:4px 0 0;font-size:15px;font-weight:600;line-height:1.8;color:var(--brand-deep);background:var(--gold-soft);border:1px dashed var(--gold);border-radius:10px;padding:10px 12px}.ex-h{font-size:14px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 10px;white-space:nowrap}.ex-s{flex-basis:100%}.ex-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}.ex-r{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 12px;border:1px solid var(--line);border-right:4px solid var(--brand);border-radius:10px;font-size:15px}.ex-d{font-weight:700;color:var(--brand-deep);min-width:9.5em}.ex-s{flex:1;min-width:12em}.ex-tag{font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--gold-soft);color:var(--gold-ink)}.ex-r.done{opacity:.6;border-right-color:var(--line)}.ex-r.done .ex-tag{background:transparent;color:inherit}.ex-r.next,.ex-r.now{border-right-color:var(--gold);background:var(--gold-soft)}.ex-r.now .ex-tag{background:#003262;color:#fff}
 .rv-head{background:linear-gradient(135deg,var(--brand-deep),var(--brand));color:#fff;border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;border-bottom:4px solid var(--gold)}.rv-head small{color:var(--gold);font-weight:700}.rv-head b{font-size:17px;line-height:1.5}.rv-head .sub{color:#dbe7f3;font-size:13px}
 .rv-tot{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.rv-tot b{font-size:15px}
 .rv-bar{flex:1;min-width:80px;height:8px;border-radius:99px;background:rgba(0,50,98,.12);overflow:hidden;display:block}.rv-bar i{display:block;height:100%;background:var(--gold);border-radius:99px}.rv-head .rv-bar{background:rgba(255,255,255,.2)}.rv-bar.big{height:10px}
@@ -339,6 +340,7 @@ footer a{color:var(--brand);font-weight:600;text-decoration:none}
 
   <div class="pickers" id="pickers" hidden>
     <div class="finalsbar" id="finalsbar" hidden></div>
+    <div class="meetbar" id="meetbar" hidden></div>
     <div class="trackbar" id="tracks" role="tablist" aria-label="المساق"></div>
     <input class="search" id="q" type="search" placeholder="🔍 ابحث في محاضرات الترمين، مثل: بدر" aria-label="بحث في المحاضرات">
   </div>
@@ -398,6 +400,8 @@ const CONFIG = {
 };
 const KEY = { ses:"wahy_y3b2_session", mail:"wahy_y3b2_email", data:"wahy_y3b2_data", track:"wahy-y3b2-track" };
 /* ===================================================== */
+/* ===== اللقاء الأكاديمي: شريط ظاهر أعلى الصفحة حتى يوم اللقاء ===== */
+const MEET = { d: "2026-12-11", time: "6 م", who: "طلاب السنتين الثانية والثالثة" };
 /* ===== جدول الاختبارات النهائية للترم الثاني (من جدول الإدارة، 2 ديسمبر 2026) =====
    كل اختبار يوم سبت، متاح من 10 ص إلى 10 م بتوقيت القاهرة. أول وآخر تاريخ هنا يحدّدان شريط النهائيات وعدّاده. */
 const EXAMS = { time: "من 10 ص إلى 10 م", note: "", list: [{"d": "2026-12-19", "s": "منطق 3 (مقرر القسطاس المستقيم)"}, {"d": "2026-12-26", "s": "بلاغة 1 و2"}, {"d": "2027-01-02", "s": "علوم السنة 3 (مقرر الأربعين النووية)"}, {"d": "2027-01-09", "s": "صرف 2"}, {"d": "2027-01-16", "s": "أصول الفقه 2 و3"}] };
@@ -826,9 +830,9 @@ function examsCard(inWeek){
   const rows = L.map((x, i) => {
     const st = x.d < today ? "done" : x.d === today ? "now" : i === next ? "next" : "";
     const tag = st === "done" ? "✓ انتهى" : st === "now" ? "اليوم" : st === "next" ? "القادم" : "";
-    return `<li class="ex-r ${st}"><span class="ex-d">${esc(exDay(x.d))}</span><span class="ex-s">${esc(x.s)}</span>${tag ? `<span class="ex-tag">${tag}</span>` : ""}</li>`;
+    return `<li class="ex-r ${st}"><span class="ex-d">${esc(exDay(x.d))}</span><span class="ex-h">⏰ ${esc(EXAMS.time)}</span><span class="ex-s">${esc(x.s)}</span>${tag ? `<span class="ex-tag">${tag}</span>` : ""}</li>`;
   }).join("");
-  return `<section class="card week ex"><h3>🗓 جدول الاختبارات النهائية</h3>${EXAMS.extra ? `<span class="ex-extra">${EXAMS.extra}</span>` : ""}<span class="ex-sub">كل اختبار متاح يوم السبت ${esc(EXAMS.time)} بتوقيت القاهرة.</span>${EXAMS.note ? `<span class="ex-note">${esc(EXAMS.note)}</span>` : ""}<ol class="ex-list">${rows}</ol></section>`;
+  return `<section class="card week ex"><h3>🗓 جدول الاختبارات النهائية</h3>${EXAMS.extra ? `<span class="ex-extra">${EXAMS.extra}</span>` : ""}<div class="ex-time"><span class="ex-ti">⏰</span><span>كل اختبار متاح يوم <b>السبت</b><br><b class="ex-big">${esc(EXAMS.time)}</b><br>بتوقيت القاهرة</span></div>${EXAMS.note ? `<span class="ex-note">${esc(EXAMS.note)}</span>` : ""}<ol class="ex-list">${rows}</ol><p class="ex-help">ومن يواجه أي مشكلة يبدأ من الآن في التواصل معنا مباشرة على الخاص، وسيجد منا كل تيسير وسعة.</p></section>`;
 }
 /* ---------- تبويب «مراجعة النهائي»: كل محاضرات الترم بتسجيلاتها وملفاتها، وعلامة «راجعتها» ---------- */
 const revId = (ctx, l) => lecId(ctx, l) + "|r";
@@ -967,11 +971,19 @@ function finalsBar(){
   const el = document.getElementById("finalsbar"), term = TERM_ORDER[0];
   if(!el || !term || !term.finals){ if(el) el.hidden = true; return; }
   const d = daysToFinals(term), cd = d === null ? "" : finalsLeft(d);
-  el.innerHTML = `<span class="fb-i">🗓</span><span class="fb-t">الاختبارات النهائية لـ${esc(term.name)}: <b>${esc(term.finals)}</b></span>${cd ? `<span class="fb-c">${cd}</span>` : ""}`;
+  el.innerHTML = `<span class="fb-i">🗓</span><span class="fb-t">الاختبارات النهائية (${esc(term.name)}): <b>${esc(term.finals)}</b></span>${cd ? `<span class="fb-c">${cd}</span>` : ""}`;
+  el.hidden = false;
+}
+function meetBar(){
+  const el = document.getElementById("meetbar"); if(!el) return;
+  const today = cairoNow().ymd; if(!MEET.d || today > MEET.d){ el.hidden = true; return; }
+  const ymd = x => Date.UTC(+x.slice(0,4), +x.slice(5,7) - 1, +x.slice(8,10)), n = Math.round((ymd(MEET.d) - ymd(today)) / 864e5);
+  const cd = n === 0 ? "اليوم" : n === 1 ? "غدًا" : n === 2 ? "بعد يومين" : "بعد " + n + (n <= 10 ? " أيام" : " يومًا");
+  el.innerHTML = `<span class="mb-i">🤝</span><span class="mb-t"><small>اللقاء الأكاديمي</small><b>${esc(exDay(MEET.d))} الساعة ${esc(MEET.time)}</b><span>ل${esc(MEET.who)}، بتوقيت القاهرة</span></span><span class="mb-c">${cd}</span>`;
   el.hidden = false;
 }
 function drawPickers(){
-  finalsBar();
+  finalsBar(); meetBar();
   const ICO = { thu:"🌙", fri:"🕌", "sat-am":"☀️", "sat-pm":"🌇" };
   const short = n => n.replace(/^مساق\s+/, "").replace(/صباحًا$/, "ص").replace(/مساءً$/, "م");
   document.getElementById("tracks").innerHTML = `<button class="chip wk" data-track="week" aria-pressed="${state.track === "week"}"><i>📌</i><span class="lf">هذا الأسبوع</span><span class="ls">الأسبوع</span></button>` + TERM_ORDER[0].tracks.map(t =>
